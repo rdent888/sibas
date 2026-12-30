@@ -1142,3 +1142,46 @@ body.guest {
         padding-right: 12px;
     }
 }
+/* ---------- state & aksesibilitas (spek design/spec.md v1) ---------- */
+td.actions {
+    white-space: nowrap;
+}
+
+.btn.is-loading {
+    position: relative;
+    color: transparent !important;
+    pointer-events: none;
+}
+
+.btn.is-loading::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border: 2px solid currentcolor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: sibas-spin 0.7s linear infinite;
+    color: inherit;
+}
+
+.btn.primary.is-loading::after {
+    color: #fff;
+}
+
+@keyframes sibas-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

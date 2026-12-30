@@ -39,7 +39,7 @@
                     <td><?= esc($n['nama']) ?></td>
                     <td><?= esc($n['no_hp'] ?? '') ?></td>
                     <td><?= esc($n['alamat'] ?? '') ?></td>
-                    <td class="num" style="white-space:nowrap;">
+                    <td class="num actions">
                         <a class="btn small" href="<?= base_url('nasabah/' . (int) $n['id'] . '/edit') ?>">Edit</a>
                         <form method="post" action="<?= base_url('nasabah/' . (int) $n['id'] . '/hapus') ?>" class="inline"
                               data-confirm="Hapus nasabah ini? Tindakan tidak bisa dibatalkan.">

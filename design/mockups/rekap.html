@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rekap & Laporan · SIBAS</title>
+  <link rel="stylesheet" href="assets/sibas.css">
+
+<script src="assets/sibas.js" defer></script>
+</head>
+<body class="">
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="dashboard.html"><strong>SIBAS</strong><span>Bank Sampah Lestari RW 05</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="setoran.html">Setoran</a>
+      <a href="penarikan.html">Penarikan</a>
+      <a href="rekap.html">Rekap</a>
+      <a href="nasabah.html">Nasabah</a>
+    </nav>
+    <div class="userbox">
+      <span class="uname">Petugas Penimbang</span>
+      <span class="badge badge-petugas">Petugas</span>
+      <a class="link" href="login.html">Logout</a>
+    </div>
+  </div>
+</header>
+<main id="isi" class="page">
+  <div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Rekap &amp; Laporan</h1>
+      <p class="sub">Semua angka dihitung dari setoran, detail setoran, dan penarikan.</p>
+    </div>
+  </div>
+
+  <form method="get" action="rekap.html" class="card" role="search">
+    <div class="form-grid">
+      <div class="field">
+        <label for="bulan">Bulan</label>
+        <select id="bulan" name="bulan">
+          <option value="">— Semua periode —</option>
+          <option value="2026-11">November 2026</option>
+          <option value="2026-12" selected>Desember 2026</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-nasabah">Nasabah</label>
+        <select id="f-nasabah" name="nasabah_id">
+          <option value="">— Semua nasabah —</option>
+          <option>NS-0001 · Ahmad Pratama</option>
+          <option>NS-0002 · Siti Wijaya</option>
+          <option>NS-0003 · Budi Santoso</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-jenis">Jenis sampah</label>
+        <select id="f-jenis" name="jenis_sampah_id">
+          <option value="">— Semua jenis —</option>
+          <option>Plastik PET</option>
+          <option>Aluminium</option>
+          <option>Kertas & Kardus</option>
+        </select>
+      </div>
+      <div class="field field-end">
+        <button class="btn btn-primary btn-block" type="submit">Terapkan Filter</button>
+      </div>
+    </div>
+    <p class="small muted mt-3">Filter aktif: Desember 2026 · semua nasabah · semua jenis.</p>
+  </form>
+
+  <div class="alert alert-info mt-4">
+    <span class="alert-icon" aria-hidden="true">i</span>
+    <span>Filter jenis hanya memengaruhi rincian per jenis; total periode tetap untuk seluruh jenis.</span>
+  </div>
+
+  <div class="stack mt-4">
+    <section class="kpis" aria-label="Ringkasan rekap">
+      <div class="kpi">
+  <span class="label">Total setoran periode</span>
+  <strong class="value">Rp 12.227.000</strong>
+  <span class="sub">21 transaksi</span>
+</div>
+      <div class="kpi">
+  <span class="label">Total penarikan periode</span>
+  <strong class="value">Rp 7.850.000</strong>
+  <span class="sub">9 transaksi</span>
+</div>
+      <div class="kpi">
+  <span class="label">Selisih periode</span>
+  <strong class="value">Rp 4.377.000</strong>
+  <span class="sub">Setoran − penarikan</span>
+</div>
+      <div class="kpi">
+  <span class="label">Saldo terkini</span>
+  <strong class="value">Rp 38.420.000</strong>
+  <span class="sub">Seluruh nasabah, semua waktu</span>
+</div>
+    </section>
+
+    <section class="card" aria-labelledby="per-jenis-title">
+      <div class="card-head">
+        <div>
+          <h2 id="per-jenis-title">Per jenis sampah</h2>
+          <p class="card-sub">Berat dan nilai pada periode terpilih.</p>
+        </div>
+        <span class="badge badge-petugas">Desember 2026</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Rekap per jenis sampah</caption>
+          <thead>
+            <tr>
+              <th scope="col">Jenis</th>
+              <th scope="col" class="num">Berat</th>
+              <th scope="col" class="num">Nilai</th>
+              <th scope="col" class="num hide-sm">Harga / kg</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Plastik PET</td><td class="num">620 kg</td><td class="num">Rp 2.170.000</td><td class="num hide-sm tabular">Rp 3.500</td></tr>
+            <tr><td>Kertas & Kardus</td><td class="num">1.410 kg</td><td class="num">Rp 1.692.000</td><td class="num hide-sm tabular">Rp 1.200</td></tr>
+            <tr><td>Aluminium</td><td class="num">280 kg</td><td class="num">Rp 2.240.000</td><td class="num hide-sm tabular">Rp 8.000</td></tr>
+            <tr><td>Kaca</td><td class="num">450 kg</td><td class="num">Rp 1.125.000</td><td class="num hide-sm tabular">Rp 2.500</td></tr>
+            <tr><td>Organik (sisa makan)</td><td class="num">980 kg</td><td class="num">Rp 1.470.000</td><td class="num hide-sm tabular">Rp 1.500</td></tr>
+            <tr><td>Limbah elektronik</td><td class="num">22 kg</td><td class="num">Rp 550.000</td><td class="num hide-sm tabular">Rp 25.000</td></tr>
+            <tr><td>Kain</td><td class="num">150 kg</td><td class="num">Rp 750.000</td><td class="num hide-sm tabular">Rp 5.000</td></tr>
+            <tr><td>Karet</td><td class="num">210 kg</td><td class="num">Rp 420.000</td><td class="num hide-sm tabular">Rp 2.000</td></tr>
+            <tr><td>Botol KRES</td><td class="num">310 kg</td><td class="num">Rp 1.240.000</td><td class="num hide-sm tabular">Rp 4.000</td></tr>
+            <tr><td>Besi & Baja</td><td class="num">95 kg</td><td class="num">Rp 570.000</td><td class="num hide-sm tabular">Rp 6.000</td></tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Total</th>
+              <th class="num" scope="row">4.527 kg</th>
+              <th class="num" scope="row">Rp 12.227.000</th>
+              <th class="num hide-sm" scope="row">—</th>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="scroll-hint">Geser tabel ke samping untuk melihat harga per kg.</p>
+    </section>
+
+    <section class="card" aria-labelledby="per-nasabah-title">
+      <div class="card-head">
+        <div>
+          <h2 id="per-nasabah-title">Per nasabah</h2>
+          <p class="card-sub">Kolom periode memakai filter bulan/nasabah; saldo terkini adalah saldo semua waktu.</p>
+        </div>
+        <span class="small muted">6 dari 120 nasabah</span>
+      </div>
+      <div class="table-scroll">
+        <table class="table-rekap">
+          <caption class="visually-hidden">Rekap per nasabah</caption>
+          <thead>
+            <tr>
+              <th scope="col">Kode</th>
+              <th scope="col">Nama</th>
+              <th scope="col" class="num">Setoran periode</th>
+              <th scope="col" class="num hide-sm">Jumlah</th>
+              <th scope="col" class="num">Penarikan periode</th>
+              <th scope="col" class="num">Saldo terkini</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="cell-code">NS-0001</td><td>Ahmad Pratama</td><td class="num">Rp 3.850.000</td><td class="num hide-sm">5</td><td class="num">Rp 1.200.000</td><td class="num">Rp 2.650.000</td></tr>
+            <tr><td class="cell-code">NS-0002</td><td>Siti Wijaya</td><td class="num">Rp 2.140.000</td><td class="num hide-sm">4</td><td class="num">Rp 800.000</td><td class="num">Rp 1.340.000</td></tr>
+            <tr><td class="cell-code">NS-0003</td><td>Budi Santoso</td><td class="num">Rp 1.980.000</td><td class="num hide-sm">3</td><td class="num">Rp 500.000</td><td class="num">Rp 1.480.000</td></tr>
+            <tr><td class="cell-code">NS-0004</td><td>Dewi Halim</td><td class="num">Rp 1.620.000</td><td class="num hide-sm">3</td><td class="num">Rp 0</td><td class="num">Rp 1.620.000</td></tr>
+            <tr><td class="cell-code">NS-0005</td><td>Eko Kurnia</td><td class="num">Rp 1.340.000</td><td class="num hide-sm">2</td><td class="num">Rp 450.000</td><td class="num">Rp 890.000</td></tr>
+            <tr><td class="cell-code">NS-0006</td><td>Rina Lestari</td><td class="num">Rp 1.150.000</td><td class="num hide-sm">2</td><td class="num">Rp 300.000</td><td class="num">Rp 850.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">Geser tabel ke samping untuk melihat jumlah transaksi.</p>
+    </section>
+  </div>
+  </div>
+</main>
+<footer class="footer">
+  <span>SIBAS · Sistem Informasi Bank Sampah · Latihan/UTS Pemrograman Web 2</span>
+  <span>Mockup statis · data contoh</span>
+</footer>
+
+<script src="assets/sibas.js" defer></script>
+</body>
+</html>

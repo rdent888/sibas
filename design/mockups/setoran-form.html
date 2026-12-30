@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catat Setoran · SIBAS</title>
+  <link rel="stylesheet" href="assets/sibas.css">
+
+<script src="assets/sibas.js" defer></script>
+</head>
+<body class="setoran-page">
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="dashboard.html"><strong>SIBAS</strong><span>Bank Sampah Lestari RW 05</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="setoran.html">Setoran</a>
+      <a href="penarikan.html">Penarikan</a>
+      <a href="rekap.html">Rekap</a>
+      <a href="nasabah.html">Nasabah</a>
+    </nav>
+    <div class="userbox">
+      <span class="uname">Petugas Penimbang</span>
+      <span class="badge badge-petugas">Petugas</span>
+      <a class="link" href="login.html">Logout</a>
+    </div>
+  </div>
+</header>
+<main id="isi" class="page">
+  <div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Catat Setoran</h1>
+      <p class="sub">Bisa memuat beberapa jenis sampah dalam satu transaksi. Total dihitung otomatis.</p>
+    </div>
+  </div>
+
+  <form method="post" action="setoran.html" data-setoran-form>
+    <div class="card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="nasabah_id">Nasabah <span class="req" aria-hidden="true">*</span></label>
+          <select id="nasabah_id" name="nasabah_id" required>
+            <option value="">— Pilih nasabah —</option>
+            <option>NS-0001 · Ahmad Pratama</option>
+            <option>NS-0002 · Siti Wijaya</option>
+            <option>NS-0003 · Budi Santoso</option>
+            <option>NS-0004 · Dewi Halim</option>
+            <option>NS-0005 · Eko Kurnia</option>
+            <option>NS-0006 · Rina Lestari</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tanggal">Tanggal <span class="req" aria-hidden="true">*</span></label>
+          <input id="tanggal" name="tanggal" type="date" required value="2026-12-29">
+        </div>
+      </div>
+
+      <div class="card-head mt-5 mb-1">
+        <div>
+          <h2>Jenis sampah</h2>
+          <p class="card-sub">Tambahkan jenis dan berat untuk setiap sampah.</p>
+        </div>
+      </div>
+
+      <div class="baris" data-baris-row>
+  <div class="field field-jenis">
+    <label for="jenis-0">Jenis sampah</label>
+    <select name="baris[jenis_sampah_id][]" data-jenis id="jenis-0">
+      <option value="">— Pilih jenis —</option>
+      <option value="1" data-harga="3500">Plastik PET (Rp 3.500 / kg)</option>
+      <option value="2" data-harga="1200">Kertas & Kardus (Rp 1.200 / kg)</option>
+      <option value="3" data-harga="8000" selected>Aluminium (Rp 8.000 / kg)</option>
+      <option value="4" data-harga="2500">Kaca (Rp 2.500 / kg)</option>
+      <option value="5" data-harga="1500">Organik (sisa makan) (Rp 1.500 / kg)</option>
+      <option value="6" data-harga="25000">Limbah elektronik (Rp 25.000 / kg)</option>
+      <option value="7" data-harga="5000">Kain (Rp 5.000 / kg)</option>
+      <option value="8" data-harga="2000">Karet (Rp 2.000 / kg)</option>
+      <option value="9" data-harga="4000">Botol KRES (Rp 4.000 / kg)</option>
+      <option value="10" data-harga="6000">Besi & Baja (Rp 6.000 / kg)</option>
+    </select>
+  </div>
+  <div class="field field-berat">
+    <label for="berat-0">Berat (kg)</label>
+    <input type="number" name="baris[berat_kg][]" data-berat id="berat-0"
+           inputmode="decimal" step="0.1" min="0" value="2.5" placeholder="0,0" aria-label="Berat kilogram">
+  </div>
+  <div class="baris-total">
+    <span>Subtotal</span>
+    <strong data-subtotal>Rp 20.000</strong>
+  </div>
+  <button type="button" class="btn btn-sm btn-danger hapus" data-hapus-baris>Hapus</button>
+</div>
+<div class="baris" data-baris-row>
+  <div class="field field-jenis">
+    <label for="jenis-1">Jenis sampah</label>
+    <select name="baris[jenis_sampah_id][]" data-jenis id="jenis-1">
+      <option value="">— Pilih jenis —</option>
+      <option value="1" data-harga="3500">Plastik PET (Rp 3.500 / kg)</option>
+      <option value="2" data-harga="1200" selected>Kertas & Kardus (Rp 1.200 / kg)</option>
+      <option value="3" data-harga="8000">Aluminium (Rp 8.000 / kg)</option>
+      <option value="4" data-harga="2500">Kaca (Rp 2.500 / kg)</option>
+      <option value="5" data-harga="1500">Organik (sisa makan) (Rp 1.500 / kg)</option>
+      <option value="6" data-harga="25000">Limbah elektronik (Rp 25.000 / kg)</option>
+      <option value="7" data-harga="5000">Kain (Rp 5.000 / kg)</option>
+      <option value="8" data-harga="2000">Karet (Rp 2.000 / kg)</option>
+      <option value="9" data-harga="4000">Botol KRES (Rp 4.000 / kg)</option>
+      <option value="10" data-harga="6000">Besi & Baja (Rp 6.000 / kg)</option>
+    </select>
+  </div>
+  <div class="field field-berat">
+    <label for="berat-1">Berat (kg)</label>
+    <input type="number" name="baris[berat_kg][]" data-berat id="berat-1"
+           inputmode="decimal" step="0.1" min="0" value="4.0" placeholder="0,0" aria-label="Berat kilogram">
+  </div>
+  <div class="baris-total">
+    <span>Subtotal</span>
+    <strong data-subtotal>Rp 4.800</strong>
+  </div>
+  <button type="button" class="btn btn-sm btn-danger hapus" data-hapus-baris>Hapus</button>
+</div>
+<div class="baris" data-baris-row>
+  <div class="field field-jenis">
+    <label for="jenis-2">Jenis sampah</label>
+    <select name="baris[jenis_sampah_id][]" data-jenis id="jenis-2">
+      <option value="">— Pilih jenis —</option>
+      <option value="1" data-harga="3500">Plastik PET (Rp 3.500 / kg)</option>
+      <option value="2" data-harga="1200">Kertas & Kardus (Rp 1.200 / kg)</option>
+      <option value="3" data-harga="8000">Aluminium (Rp 8.000 / kg)</option>
+      <option value="4" data-harga="2500">Kaca (Rp 2.500 / kg)</option>
+      <option value="5" data-harga="1500" selected>Organik (sisa makan) (Rp 1.500 / kg)</option>
+      <option value="6" data-harga="25000">Limbah elektronik (Rp 25.000 / kg)</option>
+      <option value="7" data-harga="5000">Kain (Rp 5.000 / kg)</option>
+      <option value="8" data-harga="2000">Karet (Rp 2.000 / kg)</option>
+      <option value="9" data-harga="4000">Botol KRES (Rp 4.000 / kg)</option>
+      <option value="10" data-harga="6000">Besi & Baja (Rp 6.000 / kg)</option>
+    </select>
+  </div>
+  <div class="field field-berat">
+    <label for="berat-2">Berat (kg)</label>
+    <input type="number" name="baris[berat_kg][]" data-berat id="berat-2"
+           inputmode="decimal" step="0.1" min="0" value="12.5" placeholder="0,0" aria-label="Berat kilogram">
+  </div>
+  <div class="baris-total">
+    <span>Subtotal</span>
+    <strong data-subtotal>Rp 18.750</strong>
+  </div>
+  <button type="button" class="btn btn-sm btn-danger hapus" data-hapus-baris>Hapus</button>
+</div>
+
+      <template data-baris-template>
+        <div class="baris" data-baris-row>
+          <div class="field field-jenis">
+            <label for="jenis-baru">Jenis sampah</label>
+            <select name="baris[jenis_sampah_id][]" data-jenis id="jenis-baru">
+              <option value="">— Pilih jenis —</option>
+              <option value="1" data-harga="3500">Plastik PET (Rp 3.500 / kg)</option>
+      <option value="2" data-harga="1200">Kertas & Kardus (Rp 1.200 / kg)</option>
+      <option value="3" data-harga="8000">Aluminium (Rp 8.000 / kg)</option>
+      <option value="4" data-harga="2500">Kaca (Rp 2.500 / kg)</option>
+      <option value="5" data-harga="1500">Organik (sisa makan) (Rp 1.500 / kg)</option>
+      <option value="6" data-harga="25000">Limbah elektronik (Rp 25.000 / kg)</option>
+      <option value="7" data-harga="5000">Kain (Rp 5.000 / kg)</option>
+      <option value="8" data-harga="2000">Karet (Rp 2.000 / kg)</option>
+      <option value="9" data-harga="4000">Botol KRES (Rp 4.000 / kg)</option>
+      <option value="10" data-harga="6000">Besi & Baja (Rp 6.000 / kg)</option>
+            </select>
+          </div>
+          <div class="field field-berat">
+            <label for="berat-baru">Berat (kg)</label>
+            <input type="number" name="baris[berat_kg][]" data-berat id="berat-baru"
+                   inputmode="decimal" step="0.1" min="0" placeholder="0,0" aria-label="Berat kilogram">
+          </div>
+          <div class="baris-total">
+            <span>Subtotal</span>
+            <strong data-subtotal>Rp 0</strong>
+          </div>
+          <button type="button" class="btn btn-sm btn-danger hapus" data-hapus-baris>Hapus</button>
+        </div>
+      </template>
+
+      <div class="tombol-baris">
+        <button type="button" class="btn" data-tambah-baris>+ Tambah jenis sampah</button>
+        <span class="total-preview">Total: <strong data-total-preview>Rp 43.550</strong></span>
+      </div>
+
+      <div class="alert alert-info mt-5">
+        <span class="alert-icon" aria-hidden="true">i</span>
+        <span>Harga mengikuti jenis sampah yang aktif. Angka adalah contoh, bukan tarif resmi.</span>
+      </div>
+    </div>
+
+    <div class="submitbar">
+      <div class="total-line">
+        <span>Total transaksi</span>
+        <strong data-total-live>Rp 43.550</strong>
+      </div>
+      <div class="actions">
+        <a class="btn" href="dashboard.html">Batal</a>
+        <button class="btn btn-primary" type="submit">Simpan Setoran</button>
+      </div>
+    </div>
+  </form>
+  </div>
+</main>
+<footer class="footer">
+  <span>SIBAS · Sistem Informasi Bank Sampah · Latihan/UTS Pemrograman Web 2</span>
+  <span>Mockup statis · data contoh</span>
+</footer>
+
+<script src="assets/sibas.js" defer></script>
+</body>
+</html>

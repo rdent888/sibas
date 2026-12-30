@@ -27,7 +27,7 @@
                         </span>
                     </td>
                     <td><?= esc(substr((string) $u['created_at'], 0, 10)) ?></td>
-                    <td class="num" style="white-space:nowrap;">
+                    <td class="num actions">
                         <a class="btn small" href="<?= base_url('pengguna/' . (int) $u['id'] . '/edit') ?>">Edit</a>
                         <form method="post" action="<?= base_url('pengguna/' . (int) $u['id'] . '/hapus') ?>" class="inline"
                               data-confirm="Hapus pengguna ini?">

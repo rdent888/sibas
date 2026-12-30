@@ -79,5 +79,17 @@
                 }
             });
         });
+
+        // State loading tombol simpan (teks asli dipertahankan untuk screen reader via aria-busy).
+        document.querySelectorAll('form').forEach(function (f) {
+            f.addEventListener('submit', function () {
+                var btn = f.querySelector('button[type="submit"]');
+                if (btn && !btn.classList.contains('danger')) {
+                    btn.classList.add('is-loading');
+                    btn.setAttribute('aria-busy', 'true');
+                    btn.setAttribute('disabled', 'disabled');
+                }
+            });
+        });
     });
 })();

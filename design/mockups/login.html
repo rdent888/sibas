@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk · SIBAS</title>
+  <link rel="stylesheet" href="assets/sibas.css">
+  <script src="assets/sibas.js" defer></script>
+</head>
+<body class="guest">
+<main class="login-shell">
+  <aside class="login-aside">
+    <a class="brand" href="login.html"><strong>SIBAS</strong><span>Bank Sampah Lestari RW 05</span></a>
+    <div>
+      <div class="rule" aria-hidden="true"></div>
+      <div class="copy">
+        <p class="eyebrow">Sistem Informasi Bank Sampah</p>
+        <h2>Catat setoran, hitung nilai, dan rekap operasional dalam satu tempat.</h2>
+        <p>Untuk petugas penimbang di lapangan dan pengurus yang memantau bank sampah.</p>
+      </div>
+    </div>
+    <p class="foot">SIBAS · Latihan/UTS Pemrograman Web 2<br>Data disimpan lokal pada instalasi.</p>
+  </aside>
+
+  <div class="login-main">
+    <div class="login-card">
+      <div class="mobile-head">
+        <a class="brand" href="login.html"><strong>SIBAS</strong></a>
+        <span class="muted small">RW 05</span>
+      </div>
+      <h1>Masuk ke SIBAS</h1>
+      <p class="lead">Gunakan akun petugas atau pengurus.</p>
+
+      <div id="login-error" class="alert alert-bad" role="alert" hidden>
+        <span class="alert-icon" aria-hidden="true">!</span>
+        <span>Username atau password tidak sesuai.</span>
+      </div>
+
+      <form id="login-form" action="#" method="post">
+        <div class="field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username"
+                 placeholder="nama pengguna" required autofocus>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-block mt-5" type="submit">Masuk</button>
+      </form>
+
+      <div class="demo">
+        <strong>Akun demo:</strong> admin / admin12345 · petugas / petugas12345<br>
+        <span>Hanya untuk latihan. Hapus bila dipublikasikan.</span>
+      </div>
+      <p class="login-foot">Lupa password? Hubungi pengurus bank sampah.</p>
+    </div>
+  </div>
+</main>
+</body>
+</html>

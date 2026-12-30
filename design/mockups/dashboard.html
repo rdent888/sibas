@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · SIBAS</title>
+  <link rel="stylesheet" href="assets/sibas.css">
+
+<script src="assets/sibas.js" defer></script>
+</head>
+<body class="">
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="dashboard.html"><strong>SIBAS</strong><span>Bank Sampah Lestari RW 05</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="setoran.html">Setoran</a>
+      <a href="penarikan.html">Penarikan</a>
+      <a href="rekap.html">Rekap</a>
+      <a href="nasabah.html">Nasabah</a>
+    </nav>
+    <div class="userbox">
+      <span class="uname">Petugas Penimbang</span>
+      <span class="badge badge-petugas">Petugas</span>
+      <a class="link" href="login.html">Logout</a>
+    </div>
+  </div>
+</header>
+<main id="isi" class="page">
+  <div class="wrap">
+  <div class="page-head">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="sub">Ringkasan operasional bank sampah. Data dihitung otomatis dari setoran dan penarikan.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href="setoran.html">+ Catat Setoran</a>
+    </div>
+  </div>
+
+  <div class="stack">
+    <section class="kpis" aria-label="Ringkasan utama">
+      <div class="kpi">
+  <span class="label">Jumlah nasabah</span>
+  <strong class="value">120</strong>
+  <span class="sub">Terdaftar di RW 05</span>
+</div>
+      <div class="kpi">
+  <span class="label">Transaksi setoran</span>
+  <strong class="value">42</strong>
+  <span class="sub">18 penarikan tercatat</span>
+</div>
+      <div class="kpi">
+  <span class="label">Setoran bulan ini</span>
+  <strong class="value">Rp 12.227.000</strong>
+  <span class="sub">4.527 kg sampah</span>
+</div>
+      <div class="kpi">
+  <span class="label">Saldo seluruh nasabah</span>
+  <strong class="value">Rp 38.420.000</strong>
+  <span class="sub">Semua waktu</span>
+</div>
+    </section>
+
+    <section class="card" aria-labelledby="ringkasan-title">
+      <div class="card-head">
+        <div>
+          <h2 id="ringkasan-title">Ringkasan Desember 2026</h2>
+          <p class="card-sub">Periode 1–30 Desember 2026</p>
+        </div>
+        <a class="link" href="rekap.html?bulan=2026-12">Buka rekap</a>
+      </div>
+      <div class="kv"><span class="label">Total setoran</span><span class="note">21 transaksi</span><strong>Rp 12.227.000</strong></div>
+      <div class="kv"><span class="label">Total penarikan</span><span class="note">9 transaksi</span><strong>Rp 7.850.000</strong></div>
+      <div class="kv"><span class="label">Selisih periode</span><span class="note">Setoran − penarikan</span><strong>Rp 4.377.000</strong></div>
+      <p class="small muted mt-3">Angka berasal dari setoran dan penarikan pada periode tersebut.</p>
+    </section>
+
+    <section class="card" aria-labelledby="terbaru-title">
+      <div class="card-head">
+        <div>
+          <h2 id="terbaru-title">Setoran terbaru</h2>
+          <p class="card-sub">Lima transaksi terakhir.</p>
+        </div>
+        <a class="link" href="rekap.html">Lihat rekap</a>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <caption class="visually-hidden">Lima setoran terbaru</caption>
+          <thead>
+            <tr>
+              <th scope="col">Nasabah</th>
+              <th scope="col" class="hide-sm">Tanggal</th>
+              <th scope="col" class="num">Total nilai</th>
+              <th scope="col"><span class="visually-hidden">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="cell-strong">NS-0001 · Ahmad Pratama</div>
+                <div class="cell-muted small">29 Des 2026 · Petugas Penimbang</div>
+              </td>
+              <td class="hide-sm">29 Des 2026</td>
+              <td class="num">Rp 186.500</td>
+              <td class="cell-actions">
+                <button type="button" class="btn btn-sm" data-detail-row data-detail="1042"
+                        data-nasabah="NS-0001 · Ahmad Pratama" data-tanggal="29 Des 2026"
+                        data-petugas="Petugas Penimbang" data-total="186500"
+                        data-items='[["Aluminium","2,5 kg","Rp 20.000"],["Kertas & Kardus","4,0 kg","Rp 4.800"],["Organik","12,5 kg","Rp 18.750"]]'>Detail</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cell-strong">NS-0003 · Budi Santoso</div>
+                <div class="cell-muted small">28 Des 2026 · Petugas Penimbang</div>
+              </td>
+              <td class="hide-sm">28 Des 2026</td>
+              <td class="num">Rp 94.000</td>
+              <td class="cell-actions">
+                <button type="button" class="btn btn-sm" data-detail-row data-detail="1041"
+                        data-nasabah="NS-0003 · Budi Santoso" data-tanggal="28 Des 2026"
+                        data-petugas="Petugas Penimbang" data-total="94000"
+                        data-items='[["Plastik PET","12,0 kg","Rp 42.000"],["Kain","8,0 kg","Rp 40.000"],["Besi & Baja","2,0 kg","Rp 12.000"]]'>Detail</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cell-strong">NS-0002 · Siti Wijaya</div>
+                <div class="cell-muted small">26 Des 2026 · Petugas Penimbang</div>
+              </td>
+              <td class="hide-sm">26 Des 2026</td>
+              <td class="num">Rp 212.000</td>
+              <td class="cell-actions">
+                <button type="button" class="btn btn-sm" data-detail-row data-detail="1040"
+                        data-nasabah="NS-0002 · Siti Wijaya" data-tanggal="26 Des 2026"
+                        data-petugas="Petugas Penimbang" data-total="212000"
+                        data-items='[["Aluminium","6,0 kg","Rp 48.000"],["Plastik PET","20,0 kg","Rp 70.000"],["Kaca","30,0 kg","Rp 75.000"],["Botol KRES","18,0 kg","Rp 72.000"],["Organik","15,0 kg","Rp 22.500"],["Limbah elektronik","1,0 kg","Rp 25.000"]]'>Detail</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cell-strong">NS-0005 · Eko Kurnia</div>
+                <div class="cell-muted small">24 Des 2026 · Petugas Penimbang</div>
+              </td>
+              <td class="hide-sm">24 Des 2026</td>
+              <td class="num">Rp 67.500</td>
+              <td class="cell-actions">
+                <button type="button" class="btn btn-sm" data-detail-row data-detail="1039"
+                        data-nasabah="NS-0005 · Eko Kurnia" data-tanggal="24 Des 2026"
+                        data-petugas="Petugas Penimbang" data-total="67500"
+                        data-items='[["Kertas & Kardus","40,0 kg","Rp 48.000"],["Organik","13,0 kg","Rp 19.500"]]'>Detail</button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="cell-strong">NS-0006 · Rina Lestari</div>
+                <div class="cell-muted small">22 Des 2026 · Petugas Penimbang</div>
+              </td>
+              <td class="hide-sm">22 Des 2026</td>
+              <td class="num">Rp 143.250</td>
+              <td class="cell-actions">
+                <button type="button" class="btn btn-sm" data-detail-row data-detail="1038"
+                        data-nasabah="NS-0006 · Rina Lestari" data-tanggal="22 Des 2026"
+                        data-petugas="Petugas Penimbang" data-total="143250"
+                        data-items='[["Plastik PET","15,0 kg","Rp 52.500"],["Karet","25,0 kg","Rp 50.000"],["Kain","12,0 kg","Rp 60.000"],["Besi & Baja","6,0 kg","Rp 36.000"],["Organik","15,0 kg","Rp 22.500"]]'>Detail</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">Geser tabel ke samping untuk melihat semua kolom.</p>
+    </section>
+  </div>
+</div>
+  </div>
+</main>
+<footer class="footer">
+  <span>SIBAS · Sistem Informasi Bank Sampah · Latihan/UTS Pemrograman Web 2</span>
+  <span>Mockup statis · data contoh</span>
+</footer>
+
+<script src="assets/sibas.js" defer></script>
+</body>
+</html>

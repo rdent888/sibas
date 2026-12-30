@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Setoran · SIBAS</title>
+  <link rel="stylesheet" href="assets/sibas.css">
+  <script src="assets/sibas.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#isi">Lewati ke isi</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="dashboard.html"><strong>SIBAS</strong><span>Bank Sampah Lestari RW 05</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="setoran-form.html" aria-current="page">Setoran</a>
+      <a href="penarikan.html">Penarikan</a>
+      <a href="rekap.html">Rekap</a>
+      <a href="nasabah.html">Nasabah</a>
+    </nav>
+    <div class="userbox">
+      <span class="uname">Petugas Penimbang</span>
+      <span class="badge badge-petugas">Petugas</span>
+      <a class="link" href="login.html">Logout</a>
+    </div>
+  </div>
+</header>
+
+<main id="isi" class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>Setoran</h1>
+        <p class="sub">100 transaksi terbaru. Untuk data lengkap dan filter, gunakan Rekap.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="setoran-form.html">+ Catat Setoran</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div>
+          <h2>100 transaksi terbaru</h2>
+          <p class="card-sub">Diurutkan dari transaksi terbaru. Total nilai dihitung dari semua baris sampah.</p>
+        </div>
+        <span class="badge badge-info">Terbaru</span>
+      </div>
+
+      <div class="table-scroll">
+        <table class="table-nasabah">
+          <caption class="visually-hidden">Daftar 100 transaksi setoran terbaru</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Tanggal</th>
+              <th scope="col">Nasabah</th>
+              <th scope="col">Petugas</th>
+              <th scope="col" class="num">Total nilai</th>
+              <th scope="col"><span class="visually-hidden">Aksi</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="num cell-muted">#1042</td>
+              <td>29 Des 2026</td>
+              <td class="cell-strong">NS-0007 · Siti Wijaya</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 43.550</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1041</td>
+              <td>29 Des 2026</td>
+              <td class="cell-strong">NS-0003 · Budi Santoso</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 12.800</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1040</td>
+              <td>28 Des 2026</td>
+              <td class="cell-strong">NS-0012 · Ahmad Fauzi</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 67.200</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1039</td>
+              <td>28 Des 2026</td>
+              <td class="cell-strong">NS-0021 · Dewi Lestari</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 8.450</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1038</td>
+              <td>27 Des 2026</td>
+              <td class="cell-strong">NS-0001 · Ahmad Pratama</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 25.900</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1037</td>
+              <td>27 Des 2026</td>
+              <td class="cell-strong">NS-0034 · Rina Kartika</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 15.300</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1036</td>
+              <td>26 Des 2026</td>
+              <td class="cell-strong">NS-0008 · Eko Prasetyo</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 91.700</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+            <tr>
+              <td class="num cell-muted">#1035</td>
+              <td>26 Des 2026</td>
+              <td class="cell-strong">NS-0019 · Hafiz Rahman</td>
+              <td class="cell-muted">Petugas Penimbang</td>
+              <td class="num">Rp 4.200</td>
+              <td class="cell-actions"><a class="btn btn-sm" href="#">Detail</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-foot">
+        <span class="muted small">Menampilkan 8 dari 100 transaksi terbaru.</span>
+        <div class="pager">
+          <button class="btn btn-sm" type="button" disabled>Sebelumnya</button>
+          <button class="btn btn-sm" type="button">Berikutnya</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-muted">
+      <h2>Butuh data lengkap?</h2>
+      <p class="muted">Halaman ini menampilkan 100 transaksi terbaru saja. Filter bulan, nasabah, dan jenis sampah tersedia di Rekap.</p>
+      <a class="btn" href="rekap.html">Buka Rekap</a>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <span>SIBAS · Sistem Informasi Bank Sampah · Latihan/UTS Pemrograman Web 2</span>
+  <span>Mockup statis · data contoh</span>
+</footer>
+</body>
+</html>
