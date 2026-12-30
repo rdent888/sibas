@@ -19,6 +19,138 @@ class App extends BaseConfig
     public string $baseURL = 'http://localhost:8080/';
 
     /**
+     * Base URL follows the actual request host/port (e.g. LAN IP/hostname)
+     * instead of hardcoded localhost, so redirects/links never point to
+     * localhost.
+     *
+     * CLI/unit tests use the config value (this property or app.baseURL in
+     * .env). An explicit app.baseURL in .env/environment wins.
+     *
+     * Public internet deployments: set app.baseURL in .env (e.g.
+     * https://domain/) so baseURL does not follow the Host header.
+     */
+    public function __construct()
+    {
+        parent::__construct();
+
+        if (PHP_SAPI === 'cli') {
+            return;
+        }
+
+        $envBaseURL = env('app.baseURL');
+
+        if (is_string($envBaseURL) && trim($envBaseURL) !== '') {
+            return;
+        }
+
+        $host = trim((string) ($_SERVER['HTTP_HOST'] ?? ''));
+
+        if (($host = $this->normalizeHost($host)) === null) {
+            return;
+        }
+
+        $this->baseURL = $this->requestScheme() . '://' . $host . '/';
+    }
+
+    /**
+     * HTTP_HOST may include a port (and IPv6 in brackets). Validate its shape
+     * so no character can alter the target URL.
+     */
+    private function normalizeHost(string $host): ?string
+    {
+        if ($host === '' || strpbrk($host, '/?@#\\') !== false) {
+            return null;
+        }
+
+        $parts = parse_url('http://' . $host);
+
+        if ($parts === false || ! isset($parts['host']) || $parts['host'] === '') {
+            return null;
+        }
+
+        if (preg_match('/^[A-Za-z0-9.\-\[\]:]+$/', $parts['host']) !== 1) {
+            return null;
+        }
+
+        if (isset($parts['port']) && ($parts['port'] < 1 || $parts['port'] > 65535)) {
+            return null;
+        }
+
+        return $host;
+    }
+
+    /**
+     * Scheme of the current request; X-Forwarded-Proto only from trusted proxies.
+     */
+    private function requestScheme(): string
+    {
+        $https = strtolower(trim((string) ($_SERVER['HTTPS'] ?? '')));
+
+        if ($https !== '' && $https !== 'off') {
+            return 'https';
+        }
+
+        if (! $this->isTrustedProxy()) {
+            return 'http';
+        }
+
+        $proto = strtolower(trim((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '')));
+
+        return $proto === 'https' ? 'https' : 'http';
+    }
+
+    /**
+     * Whether REMOTE_ADDR is a trusted proxy for X-Forwarded-Proto.
+     */
+    private function isTrustedProxy(): bool
+    {
+        $remote = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+
+        foreach ($this->proxyIPs as $proxy => $header) {
+            if ($header !== 'X-Forwarded-Proto') {
+                continue;
+            }
+
+            if ($this->ipMatches($remote, (string) $proxy)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Match an IPv4 address against a plain IP or CIDR.
+     */
+    private function ipMatches(string $ip, string $range): bool
+    {
+        if (! str_contains($range, '/')) {
+            return $ip === $range;
+        }
+
+        [$network, $bits] = explode('/', $range, 2);
+        $bits = (int) $bits;
+        $ipLong = ip2long($ip);
+        $networkLong = ip2long($network);
+
+        if ($ipLong === false || $networkLong === false || $bits < 0 || $bits > 32) {
+            return false;
+        }
+
+        if ($bits === 0) {
+            return true;
+        }
+
+        if ($bits === 32) {
+            return $ipLong === $networkLong;
+        }
+
+        $mask = -1 << (32 - $bits);
+
+        return ($ipLong & $mask) === ($networkLong & $mask);
+    }
+
+    /**
      * Allowed Hostnames in the Site URL other than the hostname in the baseURL.
      * If you want to accept multiple Hostnames, set this.
      *
