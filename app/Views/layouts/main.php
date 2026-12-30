@@ -15,15 +15,16 @@
     </a>
 
     <?php $user = session('user'); ?>
+    <?php $current = uri_string(); ?>
     <nav class="nav" aria-label="Menu utama">
-        <a href="<?= base_url('dashboard') ?>">Dashboard</a>
-        <a href="<?= base_url('setoran') ?>">Setoran</a>
-        <a href="<?= base_url('penarikan') ?>">Penarikan</a>
-        <a href="<?= base_url('rekap') ?>">Rekap</a>
-        <a href="<?= base_url('nasabah') ?>">Nasabah</a>
+        <a href="<?= base_url('dashboard') ?>" <?= $current === 'dashboard' ? 'aria-current="page"' : '' ?>>Dashboard</a>
+        <a href="<?= base_url('setoran') ?>" <?= $current === 'setoran' || str_starts_with($current, 'setoran/') ? 'aria-current="page"' : '' ?>>Setoran</a>
+        <a href="<?= base_url('penarikan') ?>" <?= $current === 'penarikan' || str_starts_with($current, 'penarikan/') ? 'aria-current="page"' : '' ?>>Penarikan</a>
+        <a href="<?= base_url('rekap') ?>" <?= $current === 'rekap' ? 'aria-current="page"' : '' ?>>Rekap</a>
+        <a href="<?= base_url('nasabah') ?>" <?= $current === 'nasabah' || str_starts_with($current, 'nasabah/') ? 'aria-current="page"' : '' ?>>Nasabah</a>
         <?php if (($user['role'] ?? '') === 'admin'): ?>
-            <a href="<?= base_url('jenis-sampah') ?>">Jenis Sampah</a>
-            <a href="<?= base_url('pengguna') ?>">Pengguna</a>
+            <a href="<?= base_url('jenis-sampah') ?>" <?= $current === 'jenis-sampah' || str_starts_with($current, 'jenis-sampah/') ? 'aria-current="page"' : '' ?>>Jenis Sampah</a>
+            <a href="<?= base_url('pengguna') ?>" <?= $current === 'pengguna' || str_starts_with($current, 'pengguna/') ? 'aria-current="page"' : '' ?>>Pengguna</a>
         <?php endif; ?>
     </nav>
 

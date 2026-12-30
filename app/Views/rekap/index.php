@@ -8,9 +8,9 @@
     </div>
 </div>
 
-<form method="get" action="<?= base_url('rekap') ?>" class="card" style="margin-bottom:16px;">
-    <div class="row" style="margin:0;">
-        <div class="field" style="margin:0;">
+<form method="get" action="<?= base_url('rekap') ?>" class="card toolbar">
+    <div class="row">
+        <div class="field">
             <label for="bulan">Bulan</label>
             <select id="bulan" name="bulan">
                 <option value="">— Semua periode —</option>
@@ -19,7 +19,7 @@
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="field" style="margin:0;">
+        <div class="field">
             <label for="nasabah_id">Nasabah</label>
             <select id="nasabah_id" name="nasabah_id">
                 <option value="">— Semua nasabah —</option>
@@ -30,7 +30,7 @@
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="field" style="margin:0;">
+        <div class="field">
             <label for="jenis_sampah_id">Jenis sampah</label>
             <select id="jenis_sampah_id" name="jenis_sampah_id">
                 <option value="">— Semua jenis —</option>
@@ -41,7 +41,7 @@
                 <?php endforeach; ?>
             </select>
         </div>
-        <div class="field" style="justify-content:flex-end; margin:0;">
+        <div class="field">
             <button class="btn primary" type="submit">Terapkan Filter</button>
         </div>
     </div>

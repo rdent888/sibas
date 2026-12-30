@@ -9,13 +9,13 @@
     <a class="btn primary" href="<?= base_url('nasabah/tambah') ?>">+ Tambah Nasabah</a>
 </div>
 
-<form method="get" action="<?= base_url('nasabah') ?>" class="card" style="margin-bottom:16px; padding:12px 16px;">
-    <div class="row" style="margin:0;">
-        <div class="field" style="margin:0;">
+<form method="get" action="<?= base_url('nasabah') ?>" class="card toolbar">
+    <div class="row search-row">
+        <div class="field">
             <label for="q">Cari kode / nama</label>
             <input id="q" name="q" type="search" value="<?= esc($q) ?>" placeholder="cth. NS-0001 atau Budi">
         </div>
-        <div class="field" style="justify-content:flex-end; margin:0;">
+        <div class="field">
             <button class="btn" type="submit">Cari</button>
         </div>
     </div>

@@ -1,0 +1,145 @@
+{
+  "login_390_audit": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": []
+  },
+  "dashboard_390_audit": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": []
+  },
+  "setoran_form_390_audit": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "328px"
+    ]
+  },
+  "setoran_rows_after_add": 2,
+  "setoran_total_preview": "Total: Rp 16.000",
+  "setoran_row_totals": [
+    "Rp 16.000",
+    "Rp 0"
+  ],
+  "setoran_rows_after_remove": 1,
+  "setoran_total_after_remove": "Total: Rp 0",
+  "rekap_390_audit": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "328px"
+    ]
+  },
+  "nasabah_390_audit": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "328px"
+    ]
+  },
+  "360-dashboard-audit": {
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": []
+  },
+  "360-setoran-tambah-audit": {
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "298px"
+    ]
+  },
+  "360-rekap-audit": {
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "bodyScrollWidth": 360,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "298px"
+    ]
+  },
+  "430-dashboard-audit": {
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "bodyScrollWidth": 430,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": []
+  },
+  "430-setoran-tambah-audit": {
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "bodyScrollWidth": 430,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "368px"
+    ]
+  },
+  "430-rekap-audit": {
+    "scrollWidth": 430,
+    "innerWidth": 430,
+    "bodyScrollWidth": 430,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": [
+      "368px"
+    ]
+  },
+  "desktop_1280_dashboard_audit": {
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "overflowX": 0,
+    "smallTargets": [],
+    "smallCount": 0,
+    "inputFontUnder16": [],
+    "rows": []
+  },
+  "page_errors": []
+}

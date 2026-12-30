@@ -45,6 +45,13 @@
             </div>
         </div>
 
+        <div class="card-head">
+            <div>
+                <h2>Jenis sampah</h2>
+                <p class="hint">Tambahkan jenis dan berat untuk setiap sampah.</p>
+            </div>
+        </div>
+
         <div data-baris-body>
             <?php foreach ($baris as $b): ?>
                 <?php

@@ -24,16 +24,23 @@
         function hitungTotal() {
             var total = 0;
             form.querySelectorAll('[data-baris-row]').forEach(function (row) {
-                var id = row.querySelector('[name$="jenis_sampah_id[]"]');
-                var berat = row.querySelector('[name$="berat_kg[]"]');
-                if (!id || !berat) return;
-                var hargaSatu = Number(harga[id.value] || 0);
-                var kg = parseFloat(berat.value);
-                if (kg > 0 && hargaSatu > 0) {
-                    total += Math.round(kg * hargaSatu);
+                var id = row.querySelector('select[name*="jenis_sampah_id"]');
+                var berat = row.querySelector('input[name*="berat_kg"]');
+                var rowEl = row.querySelector('.total-baris');
+                var rowTotal = 0;
+                if (id && berat) {
+                    var hargaSatu = Number(harga[id.value] || 0);
+                    var kg = parseFloat(berat.value);
+                    if (kg > 0 && hargaSatu > 0) {
+                        rowTotal = Math.round(kg * hargaSatu);
+                    }
                 }
+                if (rowEl) {
+                    rowEl.textContent = 'Rp ' + rowTotal.toLocaleString('id-ID');
+                }
+                total += rowTotal;
             });
-            if (totalEl) totalEl.textContent = 'Rp ' + total.toLocaleString('id-ID');
+            if (totalEl) totalEl.textContent = 'Total: Rp ' + total.toLocaleString('id-ID');
         }
 
         form.addEventListener('click', function (e) {
@@ -62,6 +69,7 @@
 
         form.addEventListener('input', hitungTotal);
         form.addEventListener('change', hitungTotal);
+        hitungTotal();
 
         // Konfirmasi aksi destruktif (hapus nasabah/setoran/penarikan).
         form.querySelectorAll('form[data-confirm]').forEach(function (f) {
