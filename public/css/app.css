@@ -346,18 +346,144 @@ textarea { min-height: 80px; }
     white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-    .baris {
-        grid-template-columns: 1fr 110px 36px;
-    }
-    .baris .total-baris { display: none; }
-}
-
 .tombol-baris {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     margin: 8px 0 16px;
+}
+
+/* ---------- mobile / touch hardening ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+a, button, input, select, textarea { touch-action: manipulation; }
+
+:focus-visible { outline: 2px solid #9cc9b2; outline-offset: 2px; }
+
+.btn, .btn-link, .link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+}
+
+.btn { padding: 11px 16px; }
+.btn.small { min-height: 44px; padding: 8px 12px; font-size: 0.85rem; }
+.btn-link { padding: 8px 4px; }
+.link { padding: 8px 6px; }
+
+input, select, textarea { min-height: 44px; font-size: 16px; }
+textarea { min-height: 96px; }
+input[type="number"] { max-width: none; }
+
+.table-wrap {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+.table-wrap thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #eef3ef;
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+tbody tr:active { background: #f2f6f3; }
+.btn:active { filter: brightness(0.96); }
+
+@media (max-width: 640px) {
+    body.guest { padding: 16px; }
+
+    .container { padding: 16px 14px 32px; }
+    .footer { padding: 0 14px 24px; }
+
+    h1 { font-size: 1.35rem; }
+    .page-head {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+    .page-head h1 { font-size: 1.4rem; }
+    .page-head > .btn,
+    .page-head > a.btn { width: 100%; }
+
+    .topbar { padding: 10px 12px; gap: 8px; }
+    .brand { font-size: 1rem; }
+    .brand span { display: none; }
+    .nav {
+        flex: 1 1 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        gap: 2px;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav a {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 12px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        border-bottom: 0;
+        border-radius: 8px;
+    }
+    .nav a:hover { border-bottom-color: transparent; }
+    .nav a:active { background: rgba(255, 255, 255, 0.16); }
+
+    .userbox { font-size: 0.85rem; gap: 6px; }
+    .uname { display: none; }
+    .link { padding: 8px 6px; }
+
+    .card { padding: 14px; }
+    .card + .card { margin-top: 16px; }
+    .grid.cards { grid-template-columns: 1fr; gap: 12px; margin-bottom: 16px; }
+    .grid.mini { grid-template-columns: 1fr; gap: 10px; }
+    .big { font-size: 1.25rem; }
+
+    .table-wrap {
+        max-height: 60vh;
+        overflow: auto;
+        border-radius: 10px;
+    }
+    .table-wrap table { min-width: 520px; font-size: 0.88rem; }
+    thead th, tbody td { padding: 9px 10px; }
+
+    .field { margin-bottom: 12px; }
+    form .row { grid-template-columns: 1fr; gap: 12px; }
+    input, select, textarea {
+        font-size: 16px;
+        min-height: 44px;
+        padding: 11px 12px;
+    }
+    textarea { min-height: 96px; }
+
+    .btn { min-height: 44px; padding: 12px 16px; }
+    .btn.small { min-height: 44px; padding: 8px 12px; font-size: 0.82rem; }
+    .btn.full { width: 100%; }
+    .card > .btn.primary[type="submit"],
+    form .btn.primary[type="submit"] { width: 100%; }
+
+    .baris {
+        grid-template-columns: minmax(0, 1fr) 96px 72px;
+        gap: 8px;
+        align-items: end;
+    }
+    .baris .total-baris { display: none; }
+    .baris select,
+    .baris input { min-width: 0; }
+    .tombol-baris { flex-direction: column; align-items: stretch; }
+    .tombol-baris .btn { width: 100%; }
+    .tombol-baris .total-preview { text-align: center; }
+
+    .login-card { padding: 20px; border-radius: 14px; }
+    .login-card h1 { font-size: 1.2rem; }
+    .brandline { font-size: 1rem; }
 }
 
 /* ---------- login ---------- */
