@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= esc($title ?? 'SIBAS') ?> · SIBAS</title>
+    <link rel="stylesheet" href="<?= base_url('css/app.css') ?>">
+</head>
+<body>
+<a class="skip" href="#isi">Lewati ke isi</a>
+
+<header class="topbar">
+    <a class="brand" href="<?= base_url('dashboard') ?>">
+        SIBAS <span>Bank Sampah Lestari RW 05</span>
+    </a>
+
+    <?php $user = session('user'); ?>
+    <nav class="nav" aria-label="Menu utama">
+        <a href="<?= base_url('dashboard') ?>">Dashboard</a>
+        <a href="<?= base_url('setoran') ?>">Setoran</a>
+        <a href="<?= base_url('penarikan') ?>">Penarikan</a>
+        <a href="<?= base_url('rekap') ?>">Rekap</a>
+        <a href="<?= base_url('nasabah') ?>">Nasabah</a>
+        <?php if (($user['role'] ?? '') === 'admin'): ?>
+            <a href="<?= base_url('jenis-sampah') ?>">Jenis Sampah</a>
+            <a href="<?= base_url('pengguna') ?>">Pengguna</a>
+        <?php endif; ?>
+    </nav>
+
+    <div class="userbox">
+        <span class="uname"><?= esc($user['nama'] ?? '') ?></span>
+        <span class="badge <?= ($user['role'] ?? '') === 'admin' ? 'badge-admin' : 'badge-petugas' ?>">
+            <?= ($user['role'] ?? '') === 'admin' ? 'Admin' : 'Petugas' ?>
+        </span>
+        <form method="post" action="<?= base_url('logout') ?>" class="inline">
+            <?= csrf_field() ?>
+            <button class="link" type="submit">Logout</button>
+        </form>
+    </div>
+</header>
+
+<main id="isi" class="container">
+    <?php if ($msg = session()->getFlashdata('msg')): ?>
+        <div class="alert ok" role="status"><?= esc($msg) ?></div>
+    <?php endif; ?>
+    <?php if ($error = session()->getFlashdata('error')): ?>
+        <div class="alert bad" role="alert"><?= esc($error) ?></div>
+    <?php endif; ?>
+
+    <?= $this->renderSection('content') ?>
+</main>
+
+<footer class="footer">
+    <span>SIBAS · Sistem Informasi Bank Sampah · Latihan/UTS Pemrograman Web 2</span>
+    <span>Data: SQLite (<?= esc(env('database.default.database', 'sibas.db')) ?>)</span>
+</footer>
+
+<script src="<?= base_url('js/app.js') ?>"></script>
+</body>
+</html>
