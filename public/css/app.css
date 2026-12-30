@@ -515,3 +515,16 @@ body.guest {
 .login-card h1 { font-size: 1.3rem; margin: 0 0 4px; }
 .login-card form { margin-top: 18px; }
 .login-card .hint { margin: 16px 0 0; text-align: center; }
+
+/* ---------- overflow guard (form min-content) ---------- */
+.field { min-width: 0; }
+input, select, textarea { max-width: 100%; }
+select { width: 100%; }
+
+tbody a,
+main p a { display: inline-flex; align-items: center; min-height: 44px; }
+
+@media (max-width: 640px) {
+    form .row { grid-template-columns: minmax(0, 1fr); }
+    .brand { min-height: 44px; align-items: center; }
+}
